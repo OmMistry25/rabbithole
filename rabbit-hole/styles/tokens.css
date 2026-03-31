@@ -1,0 +1,71 @@
+/* styles/tokens.css — design tokens per architecture */
+
+:root {
+  --depth-transition: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-mode="spiral"] {
+  --mode-bg: #0a0a08;
+  --mode-fg: #e8e0d0;
+  --mode-accent: #c4a882;
+  --mode-glow: rgba(196, 168, 130, 0.15);
+}
+
+[data-mode="web"] {
+  --mode-bg: #06080f;
+  --mode-fg: #d4e4f7;
+  --mode-accent: #5b9bd5;
+  --mode-glow: rgba(91, 155, 213, 0.12);
+}
+
+[data-mode="socratic"] {
+  --mode-bg: #0f0f0a;
+  --mode-fg: #e8e8d8;
+  --mode-accent: #a8c87a;
+  --mode-glow: rgba(168, 200, 122, 0.1);
+}
+
+[data-mode="mirror"] {
+  --mode-bg: #0c080f;
+  --mode-fg: #ddd4e8;
+  --mode-accent: #9b7dc8;
+  --mode-glow: rgba(155, 125, 200, 0.12);
+}
+
+[data-mode="friction"] {
+  --mode-bg: #100808;
+  --mode-fg: #f0e0d8;
+  --mode-accent: #d4624a;
+  --mode-glow: rgba(212, 98, 74, 0.12);
+}
+
+/* InputOrb idle pulse (TASK 040) */
+@keyframes orb-idle-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-orb-pulse {
+  animation: orb-idle-pulse 3s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes stream-cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-stream-cursor {
+  animation: stream-cursor-blink 0.9s step-end infinite;
+}

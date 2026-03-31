@@ -1,0 +1,36 @@
+---
+description: Minimal, focused changes; modular testable code; no regressions; clear external setup notes
+alwaysApply: true
+---
+
+# Coding protocol
+
+## Scope of edits
+
+- Write the **smallest** change that satisfies the task. Avoid drive-by refactors, formatting-only sweeps, or “while we’re here” edits.
+- Touch only files and symbols needed for the current task. If something unrelated looks wrong, note it for a follow-up instead of fixing it in the same change.
+- Prefer **precise, modular, testable** code: small functions, clear boundaries, behavior that can be verified without relying on incidental side effects.
+
+## Safety
+
+- Do **not** break existing behavior unless the task explicitly requires it. Preserve public APIs and user-visible flows; when behavior must change, call it out in the response.
+- When unsure whether a change is in scope, default to the narrower interpretation.
+
+## External setup (Supabase, AWS, env, dashboards)
+
+- If the user must do something outside the repo (credentials, console config, env vars, DNS, billing, third-party dashboards), say so **explicitly** in the reply: what to do, where, and any values or names to use.
+- Do not assume secret values or cloud state; describe placeholders and where to plug them in.
+
+## Examples
+
+```text
+❌ Refactor three modules and rename types while fixing a one-line bug.
+
+✅ Fix the bug in the smallest diff; suggest refactors separately if useful.
+```
+
+```text
+❌ “You’ll need to configure Supabase” (vague).
+
+✅ “In Supabase Dashboard → Project Settings → API: copy `anon` key into `.env` as `SUPABASE_ANON_KEY=…` (never commit real keys).”
+```
